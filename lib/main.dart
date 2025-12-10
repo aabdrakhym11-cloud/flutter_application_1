@@ -18,7 +18,7 @@ class MyApp extends StatelessWidget {
   }
 }
 
-// ---------------- Home ----------------
+
 class MyHomePage extends StatefulWidget {
   @override
   State<MyHomePage> createState() => _MyHomePageState();
@@ -38,7 +38,7 @@ class _MyHomePageState extends State<MyHomePage> {
       ),
       body: Stack(
         children: [
-          // Background image
+       
           Positioned.fill(
             child: Image.asset(
               bgImage,
@@ -46,10 +46,10 @@ class _MyHomePageState extends State<MyHomePage> {
             ),
           ),
 
-          // Dark overlay
+          
           Container(color: Colors.black.withOpacity(0.5)),
 
-          // Content
+          
           Center(
             child: SingleChildScrollView(
               padding: EdgeInsets.symmetric(vertical: 24, horizontal: 12),
@@ -123,7 +123,7 @@ class _MyHomePageState extends State<MyHomePage> {
   }
 }
 
-// ---------------- SecondScreen (user's stock & price) ----------------
+
 class SecondScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -164,7 +164,7 @@ class SecondScreen extends StatelessWidget {
                 leading: Icon(Icons.home),
                 title: Text('Home'),
                 onTap: () {
-                  Navigator.of(context).pop(); // just close drawer
+                  Navigator.of(context).pop(); 
                 },
               ),
               ListTile(
@@ -179,7 +179,7 @@ class SecondScreen extends StatelessWidget {
         ),
         body: TabBarView(
           children: [
-            // First tab content (Proteins)
+            
             Stack(
               children: [
                 Opacity(
@@ -227,7 +227,7 @@ class SecondScreen extends StatelessWidget {
               ],
             ),
 
-            // Second tab content (Price grid)
+            
             GridView.extent(
               primary: false,
               padding: const EdgeInsets.all(16),
@@ -269,7 +269,7 @@ class SecondScreen extends StatelessWidget {
   }
 }
 
-// ---------------- Registration Screen ----------------
+
 class RegistrationScreen extends StatefulWidget {
   @override
   State<RegistrationScreen> createState() => _RegistrationScreenState();
@@ -365,7 +365,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               ),
               SizedBox(height: 12),
 
-              // Goal radios
+              
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('Goal:', style: TextStyle(fontWeight: FontWeight.bold)),
                 RadioListTile<String>(value: 'gain', groupValue: _goal, title: Text('Gain mass'), onChanged: (v) => setState(() => _goal = v!)),
@@ -385,7 +385,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   }
 }
 
-// ---------------- Recommendation Screen (improved) ----------------
+
 class RecommendationScreen extends StatelessWidget {
   final String fio;
   final String phone;
@@ -422,9 +422,9 @@ class RecommendationScreen extends StatelessWidget {
     ],
   };
 
-  // open WhatsApp with message
+  
   Future<void> _openWhatsApp(BuildContext context, String message) async {
-    final phone = '87752970000'; // твой номер, без +
+    final phone = '87752970000'; 
     final uri = Uri.parse("https://wa.me/$phone?text=${Uri.encodeFull(message)}");
 
     try {
